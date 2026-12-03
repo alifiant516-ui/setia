@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arti Sebuah Kesetiaan</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #090d1c;
+    color: white;
+    overflow: hidden;
+}
+
+/* BACKGROUND */
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 30%, #26345c 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, #382044 0%, transparent 45%),
+        #090d1c;
+    animation: moveBg 12s ease-in-out infinite alternate;
+    z-index: -2;
+}
+
+@keyframes moveBg {
+    0% {
+        transform: scale(1);
+    }
+    100% {
+        transform: scale(1.15) translate(-10px, 10px);
+    }
+}
+
+/* BINTANG */
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.2; }
+    to { opacity: 0.9; }
+}
+
+/* HALAMAN */
+.page {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(25px);
+    transition: all 0.8s ease;
+}
+
+.page.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.small {
+    color: #b8b8d9;
+    font-size: 13px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 34px;
+    margin-bottom: 20px;
+    color: #f4d9ff;
+}
+
+p {
+    max-width: 400px;
+    line-height: 1.9;
+    font-size: 16px;
+    color: #dedeee;
+}
+
+button {
+    margin-top: 35px;
+    padding: 13px 30px;
+    border: 1px solid #bda3e8;
+    background: rgba(189, 163, 232, 0.13);
+    color: white;
+    border-radius: 30px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #bda3e8;
+    color: #171329;
+    transform: scale(1.05);
+}
+
+.heart {
+    font-size: 48px;
+    color: #e9a9d0;
+    margin-bottom: 20px;
+    animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.15); }
+}
+
+.footer {
+    position: absolute;
+    bottom: 20px;
+    font-size: 11px;
+    color: #777b9c;
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="stars" id="stars"></div>
+
+<!-- HALAMAN 1 -->
+<section class="page active" id="page1">
+    <div class="small">SEBUAH PERTANYAAN</div>
+    <div class="heart">♡</div>
+    <h1>Tebak-Tebakan</h1>
+    <p>
+        Apa yang tidak terlihat oleh mata,
+        tidak bisa disentuh oleh tangan,
+        tetapi bisa dibuktikan melalui tindakan?
+    </p>
+    <button onclick="nextPage(2)">Aku tahu jawabannya →</button>
+</section>
+
+<!-- HALAMAN 2 -->
+<section class="page" id="page2">
+    <div class="small">JAWABANNYA ADALAH</div>
+    <h1>Kesetiaan.</h1>
+    <p>
+        Kesetiaan bukan sekadar kata-kata yang mudah diucapkan.
+        Tetapi tentang bagaimana seseorang tetap menjaga
+        kepercayaan, bahkan ketika tidak ada yang melihat.
+    </p>
+    <button onclick="nextPage(3)">Lanjutkan →</button>
+</section>
+
+<!-- HALAMAN 3 -->
+<section class="page" id="page3">
+    <div class="small">HALAMAN 03</div>
+    <h1>Bukan Tentang Sempurna</h1>
+    <p>
+        Setia bukan berarti seseorang tidak pernah melakukan kesalahan.
+        Setia adalah tentang kejujuran, saling menghargai,
+        dan kemauan untuk memperbaiki keadaan.
+    </p>
+    <button onclick="nextPage(4)">Selanjutnya →</button>
+</section>
+
+<!-- HALAMAN 4 -->
+<section class="page" id="page4">
+    <div class="small">HALAMAN 04</div>
+    <h1>Tetap Memilih</h1>
+    <p>
+        Banyak hal bisa berubah seiring berjalannya waktu.
+        Namun, sebuah komitmen seharusnya tidak berubah
+        hanya karena hadirnya sesuatu yang baru.
+    </p>
+    <button onclick="nextPage(5)">Lanjut lagi →</button>
+</section>
+
+<!-- HALAMAN 5 -->
+<section class="page" id="page5">
+    <div class="small">HALAMAN 05</div>
+    <h1>Arti Kepercayaan</h1>
+    <p>
+        Kepercayaan membutuhkan waktu untuk dibangun,
+        tetapi bisa hilang dalam sekejap.
+        Maka dari itu, jagalah sesuatu yang sudah
+        seseorang percayakan kepadamu.
+    </p>
+    <button onclick="nextPage(6)">Halaman terakhir →</button>
+</section>
+
+<!-- HALAMAN 6 -->
+<section class="page" id="page6">
+    <div class="small">SEBUAH PESAN</div>
+    <div class="heart">♡</div>
+    <h1>Tentang Setia</h1>
+    <p>
+        Pada akhirnya, kesetiaan bukan tentang seberapa
+        sering kita mengucapkan janji.
+        Melainkan tentang seberapa sungguh-sungguh
+        kita menjaga janji tersebut.
+        <br><br>
+        Karena yang tulus tidak hanya pandai berbicara,
+        tetapi juga membuktikannya.
+    </p>
+    <button onclick="nextPage(1)">Ulangi dari awal ↻</button>
+</section>
+
+<div class="footer">A LITTLE STORY ABOUT LOYALTY ♡</div>
+
+<script>
+
+// PINDAH HALAMAN
+function nextPage(number) {
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    setTimeout(() => {
+        document.getElementById('page' + number)
+        .classList.add('active');
+    }, 100);
+}
+
+// MEMBUAT BINTANG
+const stars = document.getElementById('stars');
+
+for (let i = 0; i < 45; i++) {
+    let star = document.createElement('div');
+
+    star.className = 'star';
+
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+
+    star.style.animationDelay = Math.random() * 3 + 's';
+
+    stars.appendChild(star);
+}
+
+</script>
+
+</body>
+</html>
